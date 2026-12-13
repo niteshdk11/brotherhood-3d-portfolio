@@ -1,0 +1,382 @@
+body{margin:0;overflow:hidden;overscroll-behavior:none}
+.roomStudio{position:fixed;inset:0;background:radial-gradient(#303848,#191e2b);color:#28252a;font:14px/1.5 system-ui;transition:background .3s;touch-action:none;overscroll-behavior:none}
+
+.roomStudio header,.roomStudio header div,.roomStudio .modes,.roomStudio label{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.roomStudio header{position:absolute;inset:18px 20px auto;pointer-events:none}
+.roomStudio :is(button,a,footer,.loadingRoom,select){font:inherit;color:inherit;background:#fffdf8;border-radius:30px;border:1px solid #0001;padding:9px 15px;pointer-events:auto;text-decoration:none;cursor:pointer}
+.roomStudio :is(button,a):hover,.roomStudio [aria-pressed=true],.roomStudio [aria-expanded=true]{background:#292732;color:white}
+.roomStudio aside{position:absolute;right:20px;top:78px;max-height:calc(100% - 100px);overflow:auto;box-sizing:border-box;width:min(290px,90vw);background:#fffdf8f5;box-shadow:0 10px 44px #20151220;border-radius:20px;padding:20px}
+.roomStudio h2{font-size:19px;margin:0 0 12px;font-weight:600}
+.roomStudio h3{font-weight:600;margin:14px 0 4px;border-top:1px solid #0002;padding-top:12px}
+.roomStudio select{width:100%}
+.roomStudio label{padding:6px 0}
+.roomStudio input{accent-color:#995238}
+.roomStudio .modes{margin-top:14px;text-transform:capitalize}
+.roomStudio aside :is(button,a){padding:7px 11px;font-size:13px}
+.roomStudio footer,.roomStudio .loadingRoom{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;font-size:12px}
+.roomStudio .loadingRoom{bottom:50%}
+@media(max-width:600px){.roomStudio header{inset:10px 6px auto}.roomStudio header :is(button,a){padding:8px 6px;font-size:11px}.roomStudio footer{font-size:10px}.roomStudio aside{top:auto;bottom:8px;max-height:43%;right:8px}}
+
+.roomStudio .sayHi{background:#f6bc6e;color:#251b15;font-weight:650}.roomStudio .sayHi:disabled{opacity:.65;cursor:wait}.roomStudio footer[role=status]{font-size:18px;bottom:7%;box-shadow:0 4px 24px #0003}@media(max-width:450px){.roomStudio header div{gap:3px}.roomStudio header :is(button,a){padding:7px 4px;font-size:10px}}
+.roomStudio .brothers{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);display:flex;gap:8px;white-space:nowrap}
+.roomStudio .brothers button{box-shadow:0 3px 15px #0003}
+.roomStudio .brothers button:last-child{background:#302a33;color:white}
+.roomStudio .profile p{margin:8px 0 16px}
+.roomStudio .profile a{display:inline-block}
+@media(max-width:650px){.roomStudio .brothers{gap:4px}.roomStudio .brothers button{font-size:11px;padding:9px 7px}.roomStudio .profile{bottom:14%;max-height:35%}}
+.roomStudio .idlePicker{position:relative}.roomStudio .idlePicker select{width:auto;max-width:42vw}.roomStudio .idlePicker span{position:absolute;top:110%;right:0;background:#fffdf8;border-radius:12px;padding:4px 10px;font-size:12px}@media(max-width:600px){.roomStudio .idlePicker select{font-size:12px;padding:7px 5px}}
+.roomStudio .motionOptions label{display:block}
+.roomStudio .motionOptions select{margin-top:4px}
+.roomStudio .motionOptions fieldset{border:0;padding:0;min-width:0}
+@media(max-width:500px){.roomStudio header div{flex-wrap:wrap;justify-content:flex-end}.roomStudio header{align-items:flex-start}.roomStudio header a{white-space:nowrap}.roomStudio .motionOptions{max-height:60%}}
+.roomStudio .camRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:12px}
+.roomStudio .camRow input{width:100%;min-width:0;box-sizing:border-box;padding:5px;border:1px solid #ddd6cc;border-radius:6px;text-align:center}
+.roomStudio .camAxis{margin-top:8px}
+.roomStudio .camAxis strong{display:block;font-weight:550;margin-bottom:3px}
+.roomStudio .camAxis input[type=range]{width:100%;margin:5px 0}
+.roomStudio .cameraClose{float:right}
+.roomStudio .cameraPanel p{font-size:12px;margin:7px 0}
+.roomStudio .cameraPanel textarea{width:100%}
+@media(max-width:690px){.roomStudio header div{flex-wrap:wrap;justify-content:flex-end}.roomStudio header a{white-space:nowrap}.roomStudio header{align-items:flex-start}.roomStudio .cameraPanel{bottom:12%;max-height:62%}}
+
+/* Scroll stage indicator rail */
+.roomStudio .stageRail{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:20}
+.roomStudio .stageRail button{display:flex;align-items:center;gap:8px;padding:7px 12px;font-size:12px;font-weight:600;background:#fffdf8e8;color:#28252a;border-radius:999px;border:1px solid #00000018;box-shadow:0 4px 16px #0003;backdrop-filter:blur(8px);transition:transform .2s,background .2s,color .2s}
+.roomStudio .stageRail button .dot{width:8px;height:8px;border-radius:50%;background:#94a3b8;flex-shrink:0}
+.roomStudio .stageRail button.active{background:#292732;color:#ffffff;transform:translateX(-3px)}
+.roomStudio .stageRail button.active .dot{background:#f6bc6e;box-shadow:0 0 0 3px #f6bc6e40}
+.roomStudio .scrollTrack{width:4px;height:68px;margin-right:10px;border-radius:999px;background:#ffffff30;overflow:hidden}
+.roomStudio .scrollThumb{width:100%;background:#f6bc6e;border-radius:999px;transition:height .12s ease-out}
+.roomStudio .scrollHint.lifted{bottom:calc(4% + 52px)}
+
+/* Minimal floating action bar BELOW the real 3D Whiteboard (never covers the board) */
+.roomStudio .boardActions{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;z-index:25;white-space:nowrap}
+.roomStudio .boardActions :is(button,a){padding:9px 16px;font-size:13px;font-weight:650;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.roomStudio .boardActions .boardSwitch{color:#ffffff;border:0}
+.roomStudio .boardActions .boardSwitch.toRakesh{background:#1746b8}
+.roomStudio .boardActions .boardSwitch.toRakesh:hover{background:#12348f}
+.roomStudio .boardActions .boardSwitch.toNitesh{background:#1f2937}
+.roomStudio .boardActions .boardSwitch.toNitesh:hover{background:#111827}
+
+@media(max-width:760px){
+  .roomStudio .stageRail{right:8px}
+  .roomStudio .stageRail button span:last-child{display:none}
+  .roomStudio .stageRail button{padding:8px}
+  .roomStudio .boardActions{gap:5px;bottom:10px;flex-wrap:wrap;justify-content:center;width:94vw}
+  .roomStudio .boardActions :is(button,a){padding:7px 11px;font-size:11.5px}
+}
+
+/* Cloud speech bubbles above Nitesh & Rakesh during Say Hi */
+.roomStudio .greetingCloudsLayer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:40;
+  overflow:hidden;
+}
+.roomStudio .cloudAnchor{
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+  transition:opacity .25s ease;
+  will-change:transform;
+}
+@keyframes cloudPopIn{
+  0%{opacity:0;transform:translateY(14px) scale(.62)}
+  68%{opacity:1;transform:translateY(-3px) scale(1.05)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes cloudFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+.roomStudio .cloudBubble{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  pointer-events:none;
+  user-select:none;
+  animation:cloudPopIn .42s cubic-bezier(.22,1.28,.36,1) both, cloudFloat 2.8s ease-in-out .45s infinite;
+  filter:drop-shadow(0 8px 18px rgba(10,14,24,.32));
+}
+.roomStudio .cloudBody{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:176px;
+  height:70px;
+  padding:0 26px 4px;
+}
+.roomStudio .cloudSvg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.roomStudio .cloudText{
+  position:relative;
+  z-index:1;
+  font-family:'Kalam','Patrick Hand',system-ui,sans-serif;
+  font-size:16.5px;
+  font-weight:700;
+  color:#181a20;
+  white-space:nowrap;
+  letter-spacing:.01em;
+}
+.roomStudio .cloudDots{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  margin-top:-4px;
+}
+.roomStudio .cloudBubble.left .cloudDots{align-self:flex-start;margin-left:38px}
+.roomStudio .cloudBubble.right .cloudDots{align-self:flex-end;margin-right:38px}
+.roomStudio .cDot{
+  display:block;
+  border-radius:50%;
+  background:#ffffff;
+  border:1.5px solid #e2e8f0;
+}
+.roomStudio .cDot.big{width:11px;height:11px}
+.roomStudio .cDot.small{width:7px;height:7px}
+
+/* Subtle pill shown ONLY until browser audio unlocks on first click/tap */
+.roomStudio .soundUnlockPill{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:45;
+  padding:7px 13px;
+  font-size:12px;
+  font-weight:600;
+  color:#f8fafc;
+  background:rgba(20,24,36,.72);
+  border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(8px);
+  box-shadow:0 6px 20px rgba(0,0,0,.35);
+}
+.roomStudio .soundUnlockPill:hover{background:rgba(36,42,60,.92);color:#fff}
+
+/* Compact middle-right vertical scroll position bar (always visible, zero text clutter) */
+.roomStudio .miniScrollBar{
+  position:fixed;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:35;
+  padding:8px 6px;
+  cursor:pointer;
+  pointer-events:auto;
+}
+.roomStudio .miniScrollTrack{
+  position:relative;
+  width:5px;
+  height:96px;
+  border-radius:999px;
+  background:rgba(255,255,255,.22);
+  box-shadow:0 2px 10px rgba(0,0,0,.28);
+}
+.roomStudio .miniScrollThumb{
+  position:absolute;
+  top:0;
+  left:0;
+  width:5px;
+  height:24px;
+  border-radius:999px;
+  background:#f6bc6e;
+  box-shadow:0 0 10px rgba(246,188,110,.65);
+  will-change:transform;
+}
+
+/* Minimal portfolio switcher pill below the 3D Whiteboard when zoomed on board */
+.roomStudio .boardSwitchDock{
+  position:fixed;
+  bottom:18px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:35;
+}
+.roomStudio .boardSwitchDock .boardSwitch{
+  padding:9px 18px;
+  font-size:13px;
+  font-weight:700;
+  color:#ffffff;
+  border:0;
+  border-radius:999px;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);
+}
+.roomStudio .boardSwitchDock .boardSwitch.toRakesh{background:#1746b8}
+.roomStudio .boardSwitchDock .boardSwitch.toRakesh:hover{background:#12348f}
+.roomStudio .boardSwitchDock .boardSwitch.toNitesh{background:#1f2937}
+.roomStudio .boardSwitchDock .boardSwitch.toNitesh:hover{background:#111827}
+
+/* Mobile-tuned cloud bubbles & controls */
+@media(max-width:680px){
+  .roomStudio .cloudBody{min-width:124px;height:50px;padding:0 16px 3px}
+  .roomStudio .cloudText{font-size:12.5px}
+  .roomStudio .cDot.big{width:8px;height:8px}
+  .roomStudio .cDot.small{width:5px;height:5px}
+  .roomStudio .cloudBubble.left .cloudDots{margin-left:26px}
+  .roomStudio .cloudBubble.right .cloudDots{margin-right:26px}
+  .roomStudio .miniScrollBar{right:6px}
+  .roomStudio .boardSwitchDock{bottom:14px}
+  .roomStudio .boardSwitchDock .boardSwitch{padding:8px 14px;font-size:12px}
+  .roomStudio .soundUnlockPill{right:10px;bottom:14px;padding:6px 10px;font-size:11px}
+}
+
+/* Full-screen studio loader matching room dual-LED palette (blue + warm gold) */
+@keyframes loaderSpin{to{transform:rotate(360deg)}}
+@keyframes loaderSpinRev{to{transform:rotate(-360deg)}}
+@keyframes loaderPulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.08)}}
+.roomStudio .studioLoader{
+  position:fixed;
+  inset:0;
+  z-index:90;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at 50% 42%,#2b3347 0%,#171c28 62%,#0f131c 100%);
+  color:#f8fafc;
+  overflow:hidden;
+  transition:opacity .55s ease,transform .55s ease;
+}
+.roomStudio .studioLoader.exiting{
+  opacity:0;
+  transform:scale(1.03);
+  pointer-events:none;
+}
+.roomStudio .loaderGlow{
+  position:absolute;
+  width:min(360px,70vw);
+  height:min(360px,70vw);
+  border-radius:50%;
+  filter:blur(75px);
+  pointer-events:none;
+  animation:loaderPulse 4.2s ease-in-out infinite;
+}
+.roomStudio .loaderGlow.blue{
+  left:14%;
+  top:26%;
+  background:rgba(59,130,246,.22);
+}
+.roomStudio .loaderGlow.gold{
+  right:14%;
+  bottom:22%;
+  background:rgba(246,188,110,.22);
+  animation-delay:1.8s;
+}
+.roomStudio .loaderCard{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:min(320px,84vw);
+  text-align:center;
+}
+.roomStudio .loaderOrb{
+  position:relative;
+  width:104px;
+  height:104px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:20px;
+}
+.roomStudio .orbRing{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:2.5px solid transparent;
+}
+.roomStudio .orbRing.outer{
+  border-top-color:#f6bc6e;
+  border-right-color:rgba(246,188,110,.35);
+  animation:loaderSpin 1.6s linear infinite;
+}
+.roomStudio .orbRing.inner{
+  inset:8px;
+  border-bottom-color:#60a5fa;
+  border-left-color:rgba(96,165,250,.35);
+  animation:loaderSpinRev 2.3s linear infinite;
+}
+.roomStudio .orbCore{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  overflow:hidden;
+  border:2px solid rgba(255,255,255,.18);
+  box-shadow:0 8px 28px rgba(0,0,0,.45);
+  background:#1e2433;
+}
+.roomStudio .orbPhoto{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 26%;
+  filter:grayscale(100%) contrast(1.08);
+  display:block;
+}
+.roomStudio .loaderTitle{
+  margin:0;
+  font-size:22px;
+  font-weight:750;
+  letter-spacing:.01em;
+  color:#ffffff;
+}
+.roomStudio .loaderSub{
+  margin:4px 0 20px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#94a3b8;
+}
+.roomStudio .loaderBarWrap{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+.roomStudio .loaderBarTrack{
+  flex:1;
+  height:6px;
+  border-radius:999px;
+  background:rgba(255,255,255,.12);
+  overflow:hidden;
+}
+.roomStudio .loaderBarFill{
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#60a5fa 0%,#f6bc6e 100%);
+  box-shadow:0 0 14px rgba(246,188,110,.55);
+  transition:width .22s ease-out;
+}
+.roomStudio .loaderPct{
+  min-width:36px;
+  text-align:right;
+  font-size:12.5px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  color:#f8fafc;
+}
+.roomStudio .loaderStatus{
+  margin:11px 0 0;
+  font-size:12.5px;
+  color:#cbd5e1;
+  min-height:19px;
+}
+.roomStudio .loaderTip{
+  position:absolute;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:11.5px;
+  letter-spacing:.04em;
+  color:#64748b;
+  white-space:nowrap;
+}

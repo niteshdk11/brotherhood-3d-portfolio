@@ -2,6 +2,8 @@ export const config = {
   sections: ["Home", "Skills", "Projects", "Contact"],
   loadingScreen: "NK",
   name: "Nitesh",
+  fullName: "Nitesh Kushwaha",
+  photo: "/logo/logo.jpeg",
 
   skills: [
     {name: "JS", color: "#F7DF1E", textColor: "#000000"},

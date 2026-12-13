@@ -1,0 +1,12 @@
+{
+  "Nitesh": {
+    "walk": "Walking",
+    "wave": "Waving",
+    "waveSpeed": 0.8
+  },
+  "Rakesh": {
+    "walk": "Walking",
+    "wave": "Waving Gesture",
+    "waveSpeed": 1
+  }
+}
